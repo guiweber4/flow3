@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FLOW | Plataforma de Conteúdo Científico</title>
+
+  <!-- Icons & Fonts -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+
+<!-- ============================================================
+     TOAST CONTAINER
+     ============================================================ -->
+<div id="toast-container"></div>
+
+<!-- ============================================================
+     TOP NAVIGATION
+     ============================================================ -->
+<header class="top-nav">
+  <div class="nav-logo">
+    <div class="logo-icon"><i class="fa-solid fa-layer-group"></i></div>
+    FLOW
+    <span class="logo-sub">Scientific Content</span>
+  </div>
+
+  <nav class="nav-breadcrumb" id="nav-breadcrumb">
+    <!-- Rendered by Breadcrumb.render() -->
+  </nav>
+
+  <div class="nav-actions">
+    <button class="btn btn-ghost btn-icon btn-sm" style="color:rgba(255,255,255,0.6);"
+            data-tooltip="Notificações">
+      <i class="fa-regular fa-bell"></i>
+    </button>
+    <button class="btn btn-ghost btn-icon btn-sm" style="color:rgba(255,255,255,0.6);"
+            data-tooltip="Ajuda">
+      <i class="fa-regular fa-circle-question"></i>
+    </button>
+    <div class="nav-avatar" data-tooltip="Ana Lima">AL</div>
+  </div>
+</header>
+
+<!-- ============================================================
+     APP BODY
+     ============================================================ -->
+<div class="app-body">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div id="sidebar-content">
+      <!-- Rendered by Sidebar.render() -->
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+
+    <!-- ========================================================
+         VIEW: DASHBOARD
+         ======================================================== -->
+    <section id="view-dashboard" class="view">
+
+      <!-- Page Header -->
+      <div class="page-header">
+        <div class="page-header-left">
+          <h1>Dashboard</h1>
+          <p>Gerencie seus projetos de conteúdo científico</p>
+        </div>
+        <div class="page-header-actions">
+          <button class="btn btn-outline btn-sm">
+            <i class="fa-solid fa-arrow-up-from-bracket"></i> Importar
+          </button>
+          <button class="btn btn-primary" onclick="Modal.open('modal-new-project')">
+            <i class="fa-solid fa-plus"></i> Novo Projeto
+          </button>
+        </div>
+      </div>
+
+      <!-- Welcome Banner (shown only initially) -->
+      <div class="welcome-banner" id="welcome-banner">
+        <div class="welcome-banner-text">
+          <h2>Bem-vindo ao FLOW</h2>
+          <p>Transforme evidências científicas em comunicação de alto impacto para médicos.
+             Carregue um estudo, extraia claims com IA e construa materiais validados em minutos.</p>
+          <div class="welcome-banner-steps">
+            <span class="welcome-step"><i class="fa-solid fa-cloud-arrow-up"></i> Upload PDF</span>
+            <span class="welcome-step"><i class="fa-solid fa-robot"></i> IA extrai claims</span>
+            <span class="welcome-step"><i class="fa-solid fa-sitemap"></i> Racional</span>
+            <span class="welcome-step"><i class="fa-solid fa-paintbrush"></i> Studio</span>
+            <span class="welcome-step"><i class="fa-solid fa-check-double"></i> Valida</span>
+            <span class="welcome-step"><i class="fa-solid fa-file-pdf"></i> Exporta</span>
+          </div>
+        </div>
+        <div class="welcome-banner-action">
+          <button class="btn btn-primary btn-lg" onclick="Modal.open('modal-new-project')">
+            <i class="fa-solid fa-plus"></i> Criar Projeto
+          </button>
+        </div>
+      </div>
+
+      <!-- Stats Bar -->
+      <div class="stats-bar" id="dash-stats">
+        <!-- Rendered by Dashboard.renderStats() -->
+      </div>
+
+      <!-- Toolbar: search + filters -->
+      <div class="list-toolbar">
+        <div class="search-box">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" id="dash-search" placeholder="Buscar projetos…" autocomplete="off">
+        </div>
+        <div style="display:flex; align-items:center; gap:12px;">
+          <div class="filter-tabs">
+            <button class="filter-tab active" data-stage="all">Todos</button>
+            <button class="filter-tab" data-stage="ciencia">Ciência</button>
+            <button class="filter-tab" data-stage="builder">Builder</button>
+            <button class="filter-tab" data-stage="studio">Studio</button>
+            <button class="filter-tab" data-stage="review">Review</button>
+            <button class="filter-tab" data-stage="published">Publicados</button>
+          </div>
+          <button class="btn btn-ghost btn-icon btn-sm" data-tooltip="Ordenar">
+            <i class="fa-solid fa-sort"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Project Grid -->
+      <div class="section-title">PROJETOS</div>
+      <div class="project-grid" id="dash-projects">
+        <!-- Rendered by Dashboard.renderProjects() -->
+      </div>
+
+    </section><!-- /view-dashboard -->
+
+    <!-- ========================================================
+         VIEW: SCIENCE (placeholder for Etapa 2)
+         ======================================================== -->
+    <section id="view-science" class="view">
+      <!-- Mounted by ViewHooks['science'] -->
+    </section>
+
+    <!-- ========================================================
+         VIEW: BUILDER (placeholder for Etapa 3)
+         ======================================================== -->
+    <section id="view-builder" class="view">
+      <!-- Mounted by ViewHooks['builder'] -->
+    </section>
+
+    <!-- ========================================================
+         VIEW: STUDIO (placeholder for Etapa 4)
+         ======================================================== -->
+    <section id="view-studio" class="view">
+      <!-- Mounted by ViewHooks['studio'] -->
+    </section>
+
+    <!-- ========================================================
+         VIEW: REVIEW (placeholder for Etapa 5)
+         ======================================================== -->
+    <section id="view-review" class="view">
+      <!-- Mounted by ViewHooks['review'] -->
+    </section>
+
+  </main><!-- /main-content -->
+</div><!-- /app-body -->
+
+<!-- ============================================================
+     MODAL: NEW PROJECT
+     ============================================================ -->
+<div id="modal-new-project" class="modal-overlay new-project-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <div>
+        <h3><i class="fa-solid fa-folder-plus" style="color:var(--primary); margin-right:8px;"></i>Novo Projeto</h3>
+        <p>Crie uma campanha de conteúdo científico</p>
+      </div>
+      <button class="modal-close" onclick="Modal.close('modal-new-project')">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <div class="modal-body">
+      <form id="new-project-form" onsubmit="return false;">
+
+        <div class="form-group">
+          <label class="form-label" for="np-name">
+            Nome do Projeto <span class="required">*</span>
+          </label>
+          <input class="form-input" type="text" id="np-name" name="name"
+                 placeholder="Ex: Campanha Câncer Anal 2026" autocomplete="off">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="np-product">
+            Produto / Linha <span class="required">*</span>
+          </label>
+          <input class="form-input" type="text" id="np-product" name="product"
+                 placeholder="Ex: EPIDEMIO-X" autocomplete="off">
+          <span class="form-helper">Identificador do produto farmacêutico ou linha científica</span>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Cor do Projeto</label>
+          <div class="product-color-row" id="color-swatches">
+            <!-- Rendered by Dashboard.initNewProjectModal() -->
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-bottom:0;">
+          <label class="form-label" for="np-figma">
+            Figma URL <span style="font-weight:400; color:var(--text-light);">(opcional)</span>
+          </label>
+          <input class="form-input" type="url" id="np-figma" name="figma"
+                 placeholder="https://www.figma.com/file/…">
+          <span class="form-helper">
+            <i class="fa-brands fa-figma" style="color:var(--figma);"></i>
+            Conecte um arquivo Figma para importar componentes no Studio
+          </span>
+        </div>
+
+      </form>
+    </div>
+
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="Modal.close('modal-new-project')">Cancelar</button>
+      <button class="btn btn-primary" onclick="Dashboard.createProject()">
+        <i class="fa-solid fa-plus"></i> Criar Projeto
+      </button>
+    </div>
+  </div>
+</div><!-- /modal-new-project -->
+
+<!-- ============================================================
+     SCRIPTS — Order matters: state → utils → router → views → app
+     ============================================================ -->
+<script src="js/state.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/router.js"></script>
+<script src="js/dashboard.js"></script>
+<script src="js/app.js"></script>
+
+</body>
+</html>
